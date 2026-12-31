@@ -16,4 +16,4 @@ A portfolio website built with plain **HTML**, **CSS**, and **JavaScript** to sh
 - Zero external frameworks or dependencies
 
 ## Files
-- `index.html` — Single-file portfolio containing layout, styling, project cards, and modal JavaScript
+- `portfolio.html` — Single-file portfolio containing layout, styling, project cards, and modal JavaScript
