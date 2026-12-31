@@ -66,24 +66,34 @@
 
     /* Hero */
     header {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1.5px solid var(--border);
       border-radius: 28px;
-      padding: 38px 24px;
+      padding: 32px 28px;
       box-shadow: var(--shadow);
       margin-bottom: 32px;
       backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(190px, 240px) 1fr;
+      gap: 28px;
+      align-items: center;
     }
 
     .avatar-ring {
-      width: 124px;
-      height: 124px;
-      margin: 0 auto 14px;
-      padding: 4px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 240px;
+      margin: 0 auto;
+      padding: 5px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue), var(--green));
-      box-shadow: 0 10px 24px rgba(140, 69, 100, 0.16);
+      box-shadow: 0 12px 26px rgba(140, 69, 100, 0.16);
     }
 
     .avatar-ring img {
@@ -97,6 +107,10 @@
       background: var(--pink-soft);
     }
 
+    .hero-copy {
+      text-align: left;
+    }
+
     .ribbon {
       display: inline-block;
       font-size: 0.85rem;
@@ -107,23 +121,38 @@
       border: 1px solid var(--pink);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.05rem, 4.4vw, 2.8rem);
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
       font-weight: 700;
       letter-spacing: -0.01em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: #362a3a;
+      line-height: 1.15;
     }
 
-    .subtitle {
-      max-width: 650px;
-      margin: 0 auto 20px;
+    .hero-bullets {
+      list-style: none;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      display: grid;
+      gap: 7px;
+    }
+
+    .hero-bullets li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .hero-bullets li::before {
+      content: "𐙚";
+      position: absolute;
+      left: 0;
+      color: var(--pink-text);
+      font-size: 0.85rem;
     }
 
     .quick-links {
@@ -131,6 +160,8 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
     }
 
     .btn {
@@ -290,7 +321,7 @@
       margin-top: auto;
     }
 
-    /* Skills Card */
+    /* Skills Card (3 categories) */
     .skills-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -298,8 +329,8 @@
       padding: 22px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
     }
 
     .skill-group h4 {
@@ -409,22 +440,47 @@
       height: 100%;
       border: 0;
     }
+
+    @media (max-width: 720px) {
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .avatar-ring {
+        max-width: 180px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-bullets {
+        text-align: left;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="avatar-ring">
-        <!-- Upload your chosen photo into the same GitHub repo folder as index.html and name it avatar.jpg -->
-        <img src="mypic.jpg" alt="Kyra Shayne Z. de la Banda portrait" />
+      <div class="hero-main">
+        <div class="avatar-ring">
+          <img src="mypic.jpg" alt="Kyra Shayne Z. de la Banda portrait" />
+        </div>
+        <div class="hero-copy">
+          <div class="ribbon">𐙚 pastel web builder &amp; multimedia student</div>
+          <h1>Kyra Shayne Z. de la Banda</h1>
+          <ul class="hero-bullets">
+            <li>BA Multimedia Studies student at UPOU with foundational CS50 &amp; Python (MMS 141: Introduction to Programming) training</li>
+            <li>Builds calm, cozy browser-based tools with HTML, CSS, and JavaScript</li>
+            <li>Detail-oriented with layout reviews, bug checking, and remote workflows</li>
+          </ul>
+        </div>
       </div>
-      <div class="ribbon">𐙚 pastel web builder & multimedia student</div>
-      <h1>Kyra Shayne Z. de la Banda</h1>
-      <p class="subtitle">
-        BA Multimedia Studies student at UPOU with foundational training in CS50 and Python
-        (MMS 141: Introduction to Programming). I build calm, cozy browser-based tools with
-        HTML, CSS, and JavaScript and enjoy testing layouts for clarity and ease of use.
-      </p>
+
       <div class="quick-links">
         <a class="btn btn-pink" href="#projects">View Projects</a>
         <a class="btn btn-purple" href="#skills">Skills</a>
@@ -438,16 +494,16 @@
       <!-- Syllabun -->
       <article class="card theme-pink">
         <div>
-          <span class="badge badge-pink">Study Planner & Timer</span>
+          <span class="badge badge-pink">Study Planner &amp; Timer</span>
           <h3>Syllabun</h3>
           <p>
             A cozy pastel study planner and Pomodoro timer built with zero backend setup so
             students can track courses, quizzes, and exams in one calm space.
           </p>
           <ul class="highlights">
-            <li>Urgency-filtered list & calendar views with inline editing</li>
+            <li>Urgency-filtered list &amp; calendar views with inline editing</li>
             <li>Timestamp-based Pomodoro timer so tab switching stays accurate</li>
-            <li>localStorage persistence, 15 pastel themes, Web Audio chimes & Pao Pal helper</li>
+            <li>localStorage persistence, 15 pastel themes, Web Audio chimes &amp; Pao Pal helper</li>
           </ul>
           <div class="tags">
             <span class="tag">HTML</span>
@@ -474,9 +530,9 @@
             watching lectures or reading papers online.
           </p>
           <ul class="highlights">
-            <li>Keyword search, image uploads (FileReader), light/dark themes & delete safeguard</li>
+            <li>Keyword search, image uploads (FileReader), light/dark themes &amp; delete safeguard</li>
             <li>Fixed a 5MB storage crash using <code>unlimitedStorage</code> in manifest.json</li>
-            <li>Separated HTML & JS logic and validated with W3C Markup Validation</li>
+            <li>Separated HTML &amp; JS logic and validated with W3C Markup Validation</li>
           </ul>
           <div class="tags">
             <span class="tag">HTML</span>
@@ -521,29 +577,25 @@
       </article>
     </section>
 
-    <h2 class="section-title" id="skills">Skills & Tools</h2>
+    <h2 class="section-title" id="skills">Skills &amp; Tools</h2>
     <section class="skills-card">
       <div class="skill-group">
-        <h4><span class="badge badge-pink">Languages & Web</span></h4>
+        <h4><span class="badge badge-pink">Programming Languages</span></h4>
         <p>HTML, CSS, JavaScript, Python (Foundational)</p>
       </div>
       <div class="skill-group">
-        <h4><span class="badge badge-blue">Tools & Workflow</span></h4>
-        <p>GitHub, Windows PowerShell, Chrome DevTools, W3C Markup Validation Service</p>
+        <h4><span class="badge badge-blue">Tools &amp; QA Workflow</span></h4>
+        <p>GitHub, Windows PowerShell, Chrome DevTools, W3C Markup Validation Service, Google Workspace, UI Layout Review &amp; Bug Checking</p>
       </div>
       <div class="skill-group">
         <h4><span class="badge badge-purple">Languages</span></h4>
         <p>English (Proficient), Filipino (Native)</p>
       </div>
-      <div class="skill-group">
-        <h4><span class="badge badge-green">Everyday Workspace</span></h4>
-        <p>Google Workspace, UI Layout Review & Bug Checking</p>
-      </div>
     </section>
 
     <footer>
       <p>
-        Made with soft pastels by Kyra Shayne · Aklan, Philippines ·
+        Kyra de la Banda · Aklan, Philippines ·
         <a href="mailto:kyradelabanda@gmail.com">Email</a> ·
         <a href="https://github.com/kyradelabanda-kyz" target="_blank" rel="noopener">GitHub</a>
       </p>
