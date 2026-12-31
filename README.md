@@ -1,6 +1,6 @@
 # Kyra de la Banda - Portfolio
 
-A soft, pastel coquette portfolio website built with plain **HTML**, **CSS**, and **JavaScript** to showcase my web development, Chrome extension, and multimedia projects.
+A portfolio website built with plain **HTML**, **CSS**, and **JavaScript** to showcase my web development, Chrome extension, and multimedia projects.
 
 **Live Site:** https://kyradelabanda-kyz.github.io/portfolio/
 
