@@ -279,7 +279,7 @@
 
     .highlights {
       list-style: none;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 0.88rem;
       color: var(--text);
     }
@@ -298,11 +298,48 @@
       font-size: 0.8rem;
     }
 
+    /* Short Guide Box for KnoteS */
+    .install-guide {
+      background: var(--blue-soft);
+      border: 1px dashed var(--blue);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .install-guide strong.guide-heading {
+      color: var(--blue-text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .install-guide ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .install-guide code {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nowrap-term {
+      white-space: nowrap;
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tag {
@@ -475,8 +512,8 @@
           <h1>Kyra Shayne Z. de la Banda</h1>
           <ul class="hero-bullets">
             <li>BA Multimedia Studies student at the University of the Philippines Open University (UPOU) with foundational HTML, CSS, JavaScript, Python, C, and SQL from Harvard's CS50 (plus Scratch warm-ups) and MMS 141: Introduction to Programming.</li>
-            <li>Builds calm, cozy browser-based tools with HTML, CSS, and JavaScript</li>
-            <li>Detail-oriented with layout reviews, bug checking, and remote workflows</li>
+            <li>Builds calm, cozy browser-based tools with HTML, CSS, and JavaScript.</li>
+            <li>Detail-oriented with layout reviews, bug checking, and remote workflows.</li>
           </ul>
         </div>
       </div>
@@ -485,7 +522,7 @@
         <a class="btn btn-pink" href="#projects">View Projects</a>
         <a class="btn btn-purple" href="#skills">Skills</a>
         <a class="btn btn-blue" href="mailto:kyradelabanda@gmail.com">Email Me</a>
-        <a class="btn btn-green" href="https://github.com/kyradelabanda-kyz" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-green" href="https://github.com/kyradelabanda-kyz" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </header>
 
@@ -501,9 +538,9 @@
             students can track courses, quizzes, and exams in one calm space.
           </p>
           <ul class="highlights">
-            <li>Urgency-filtered list &amp; calendar views with inline editing</li>
-            <li>Timestamp-based Pomodoro timer so tab switching stays accurate</li>
-            <li>localStorage persistence, 15 pastel themes, Web Audio chimes &amp; Pao Pal helper</li>
+            <li>Urgency-filtered list &amp; calendar views with inline editing.</li>
+            <li>Timestamp-based Pomodoro timer so tab switching stays accurate.</li>
+            <li><code>localStorage</code> persistence, 15 pastel themes, Web Audio chimes &amp; Pao Pal helper.</li>
           </ul>
           <div class="tags">
             <span class="tag">HTML</span>
@@ -514,7 +551,10 @@
           </div>
         </div>
         <div class="card-actions">
-          <button class="btn btn-pink" onclick="openVideo('ln4gRATEcXE', 'Syllabun — Video Demo')">
+          <a class="btn btn-pink" href="https://kyradelabanda-kyz.github.io/Syllabun/syllabun.html" target="_blank" rel="noopener noreferrer">
+            𐙚 Open Syllabun
+          </a>
+          <button class="btn btn-purple" onclick="openVideo('ln4gRATEcXE', 'Syllabun — Video Demo')">
             ▶ Watch Demo
           </button>
         </div>
@@ -526,13 +566,13 @@
           <span class="badge badge-blue">CS50 Final Project</span>
           <h3>KnoteS</h3>
           <p>
-            A pop-up Chrome extension notepad made to stop constant tab switching while
-            watching lectures or reading papers online.
+            A pop-up Chrome extension notepad shared via Google Drive so you can drop the
+            extension folder into Chrome yourself.
           </p>
           <ul class="highlights">
-            <li>Keyword search, image uploads (FileReader), light/dark themes &amp; delete safeguard</li>
-            <li>Fixed a 5MB storage crash using <code>unlimitedStorage</code> in manifest.json</li>
-            <li>Separated HTML &amp; JS logic and validated with W3C Markup Validation</li>
+            <li>Keyword search, image uploads (FileReader), light/dark themes &amp; delete safeguard.</li>
+            <li>Fixed a 5MB storage crash using <code>unlimitedStorage</code> in <code>manifest.json</code>.</li>
+            <li>Separated HTML &amp; JS logic and validated with W3C Markup Validation.</li>
           </ul>
           <div class="tags">
             <span class="tag">HTML</span>
@@ -540,9 +580,20 @@
             <span class="tag">JavaScript</span>
             <span class="tag">manifest.json</span>
           </div>
+          <div class="install-guide">
+            <strong class="guide-heading">𐙚 Quick Chrome Setup</strong>
+            <ol>
+              <li>Download and unzip the Google Drive bundle.</li>
+              <li>Open <code>chrome://extensions</code> and toggle <strong class="nowrap-term">Developer mode</strong>.</li>
+              <li>Click <strong class="nowrap-term">Load unpacked</strong> and select the KnoteS folder.</li>
+            </ol>
+          </div>
         </div>
         <div class="card-actions">
-          <button class="btn btn-blue" onclick="openVideo('HApnfrZsmxo', 'KnoteS — Chrome Extension Demo')">
+          <a class="btn btn-blue" href="https://drive.google.com/file/d/1N0IuKz1UroBfNFljv5ZwGYcwsR4h8ArS/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+            𐙚 Get KnoteS Folder
+          </a>
+          <button class="btn btn-purple" onclick="openVideo('HApnfrZsmxo', 'KnoteS — Chrome Extension Demo')">
             ▶ Watch Demo
           </button>
         </div>
@@ -558,9 +609,9 @@
             labor, and everyday social upkeep across relationships.
           </p>
           <ul class="highlights">
-            <li>Surface vs. Hidden Care view toggles and solo-load meter</li>
-            <li>Rebalance shared tasks with lightweight nicknames (no accounts needed)</li>
-            <li>Responsive pastel layout across phones, tablets, and desktops</li>
+            <li>Surface vs. Hidden Care view toggles and solo-load meter.</li>
+            <li>Rebalance shared tasks with lightweight nicknames (no accounts needed).</li>
+            <li>Responsive pastel layout across phones, tablets, and desktops.</li>
           </ul>
           <div class="tags">
             <span class="tag">HTML</span>
@@ -570,26 +621,29 @@
           </div>
         </div>
         <div class="card-actions">
-          <button class="btn btn-green" onclick="openVideo('T2lSHyoadPE', 'BeaDewDay — MMS 111 Demo')">
+          <a class="btn btn-green" href="https://kyradelabanda-kyz.github.io/BeaDewDay/BeaDewDay.html" target="_blank" rel="noopener noreferrer">
+            𐙚 Open BeaDewDay
+          </a>
+          <button class="btn btn-purple" onclick="openVideo('T2lSHyoadPE', 'BeaDewDay — MMS 111 Demo')">
             ▶ Watch Demo
           </button>
         </div>
       </article>
     </section>
 
-        <h2 class="section-title" id="skills">Skills &amp; Tools</h2>
+    <h2 class="section-title" id="skills">Skills &amp; Tools</h2>
     <section class="skills-card">
       <div class="skill-group">
-        <h4><span class="badge badge-purple">Languages & Technologies</span></h4>
-        <p>HTML, CSS, JavaScript, Python (Foundational)</p>
+        <h4><span class="badge badge-purple">Languages &amp; Technologies</span></h4>
+        <p>HTML, CSS, JavaScript, Python (Foundational).</p>
       </div>
       <div class="skill-group">
         <h4><span class="badge badge-green">Tools &amp; QA Workflow</span></h4>
-        <p>GitHub, Windows PowerShell, Chrome DevTools, W3C Markup Validation Service, Google Workspace, UI Layout Review &amp; Bug Checking</p>
+        <p>GitHub, Windows PowerShell, Chrome DevTools, W3C Markup Validation Service, Google Workspace, UI Layout Review &amp; Bug Checking.</p>
       </div>
       <div class="skill-group">
         <h4><span class="badge badge-blue">Languages</span></h4>
-        <p>English (Proficient), Filipino (Native)</p>
+        <p>English (Proficient), Filipino (Native).</p>
       </div>
     </section>
 
@@ -597,7 +651,7 @@
       <p>
         Kyra de la Banda · Aklan, Philippines ·
         <a href="mailto:kyradelabanda@gmail.com">Email</a> ·
-        <a href="https://github.com/kyradelabanda-kyz" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/kyradelabanda-kyz" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </footer>
   </div>
