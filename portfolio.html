@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyra de la Banda - Portfolio</title>
+  <style>
+    :root {
+      --bg: #fdf8fa;
+      --card: #ffffff;
+      --text: #3d3340;
+      --muted: #706475;
+      --border: #f0e4eb;
+
+      /* Coquette pastel accents */
+      --pink: #f4c2d7;
+      --pink-soft: #fff0f6;
+      --pink-text: #8c4564;
+
+      --green: #cfead9;
+      --green-soft: #f0faf4;
+      --green-text: #3f6e52;
+
+      --blue: #cde3f5;
+      --blue-soft: #f0f7fd;
+      --blue-text: #3b607f;
+
+      --purple: #e2d4f5;
+      --purple-soft: #f7f2fd;
+      --purple-text: #5d4580;
+
+      --shadow: 0 10px 28px rgba(120, 90, 120, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, var(--pink-soft) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, var(--blue-soft) 0%, transparent 40%),
+        radial-gradient(circle at 15% 88%, var(--green-soft) 0%, transparent 42%),
+        radial-gradient(circle at 85% 85%, var(--purple-soft) 0%, transparent 42%),
+        var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    /* Hero */
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 38px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      backdrop-filter: blur(6px);
+    }
+
+    .ribbon {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--pink-text);
+      background: var(--pink-soft);
+      border: 1px solid var(--pink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: #362a3a;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+    }
+
+    .btn:active {
+      transform: translateY(0px);
+    }
+
+    .btn-pink {
+      background: var(--pink-soft);
+      color: var(--pink-text);
+      border-color: var(--pink);
+    }
+
+    .btn-green {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: var(--green);
+    }
+
+    .btn-blue {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      border-color: var(--blue);
+    }
+
+    .btn-purple {
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      border-color: var(--purple);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #362a3a;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card.theme-pink { border-top: 5px solid var(--pink); }
+    .card.theme-blue { border-top: 5px solid var(--blue); }
+    .card.theme-green { border-top: 5px solid var(--green); }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .badge-pink { background: var(--pink-soft); color: var(--pink-text); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-text); }
+    .badge-green { background: var(--green-soft); color: var(--green-text); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple-text); }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+      color: #362a3a;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .highlights {
+      list-style: none;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .highlights li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .highlights li::before {
+      content: "𐙚";
+      position: absolute;
+      left: 0;
+      color: var(--purple-text);
+      font-size: 0.8rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f8f4f9;
+      border: 1px solid #ece2ee;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    /* Skills Card */
+    .skills-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-group h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #362a3a;
+    }
+
+    .skill-group p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Video Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(54, 42, 58, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 820px;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(45, 30, 50, 0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #362a3a;
+    }
+
+    .close-btn {
+      border: 1.5px solid var(--pink);
+      background: var(--pink-soft);
+      color: var(--pink-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1f1a22;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="ribbon">𐙚 pastel web builder & multimedia student</div>
+      <h1>Kyra Shayne Z. de la Banda</h1>
+      <p class="subtitle">
+        BA Multimedia Studies student at UPOU with foundational training in CS50 and Python
+        (MMS 141: Introduction to Programming). I build calm, cozy browser-based tools with
+        HTML, CSS, and JavaScript and enjoy testing layouts for clarity and ease of use.
+      </p>
+      <div class="quick-links">
+        <a class="btn btn-pink" href="#projects">View Projects</a>
+        <a class="btn btn-purple" href="#skills">Skills</a>
+        <!-- Replace the email & GitHub link below with your real ones -->
+        <a class="btn btn-blue" href="mailto:your.email@gmail.com">Email Me</a>
+        <a class="btn btn-green" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <h2 class="section-title" id="projects">Featured Projects</h2>
+    <section class="projects-grid">
+      <!-- Syllabun -->
+      <article class="card theme-pink">
+        <div>
+          <span class="badge badge-pink">Study Planner & Timer</span>
+          <h3>Syllabun</h3>
+          <p>
+            A cozy pastel study planner and Pomodoro timer built with zero backend setup so
+            students can track courses, quizzes, and exams in one calm space.
+          </p>
+          <ul class="highlights">
+            <li>Urgency-filtered list & calendar views with inline editing</li>
+            <li>Timestamp-based Pomodoro timer so tab switching stays accurate</li>
+            <li>localStorage persistence, 15 pastel themes, Web Audio chimes & Pao Pal helper</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">localStorage</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-pink" onclick="openVideo('ln4gRATEcXE', 'Syllabun — Video Demo')">
+            ▶ Watch Demo
+          </button>
+        </div>
+      </article>
+
+      <!-- KnoteS -->
+      <article class="card theme-blue">
+        <div>
+          <span class="badge badge-blue">CS50 Final Project</span>
+          <h3>KnoteS</h3>
+          <p>
+            A pop-up Chrome extension notepad made to stop constant tab switching while
+            watching lectures or reading papers online.
+          </p>
+          <ul class="highlights">
+            <li>Keyword search, image uploads (FileReader), light/dark themes & delete safeguard</li>
+            <li>Fixed a 5MB storage crash using <code>unlimitedStorage</code> in manifest.json</li>
+            <li>Separated HTML & JS logic and validated with W3C Markup Validation</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">manifest.json</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-blue" onclick="openVideo('HApnfrZsmxo', 'KnoteS — Chrome Extension Demo')">
+            ▶ Watch Demo
+          </button>
+        </div>
+      </article>
+
+      <!-- BeaDewDay -->
+      <article class="card theme-green">
+        <div>
+          <span class="badge badge-green">MMS 111 Project</span>
+          <h3>BeaDewDay</h3>
+          <p>
+            An interactive daily timeline web app exploring invisible care work, household
+            labor, and everyday social upkeep across relationships.
+          </p>
+          <ul class="highlights">
+            <li>Surface vs. Hidden Care view toggles and solo-load meter</li>
+            <li>Rebalance shared tasks with lightweight nicknames (no accounts needed)</li>
+            <li>Responsive pastel layout across phones, tablets, and desktops</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive UI</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-green" onclick="openVideo('T2lSHyoadPE', 'BeaDewDay — MMS 111 Demo')">
+            ▶ Watch Demo
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title" id="skills">Skills & Tools</h2>
+    <section class="skills-card">
+      <div class="skill-group">
+        <h4><span class="badge badge-pink">Languages & Web</span></h4>
+        <p>HTML, CSS, JavaScript, Python (Foundational — MMS 141)</p>
+      </div>
+      <div class="skill-group">
+        <h4><span class="badge badge-blue">Tools & Workflow</span></h4>
+        <p>GitHub, Windows PowerShell, Chrome DevTools, W3C Markup Validation Service</p>
+      </div>
+      <div class="skill-group">
+        <h4><span class="badge badge-purple">Languages</span></h4>
+        <p>English (Written – Proficient), Tagalog (Native)</p>
+      </div>
+      <div class="skill-group">
+        <h4><span class="badge badge-green">Everyday Workspace</span></h4>
+        <p>Google Docs, Google Sheets, Google Drive, Gmail, UI Layout Review & Bug Checking</p>
+      </div>
+    </section>
+
+        <footer>
+      <p>
+        Made with soft pastels by Kyra Shayne · Aklan, Philippines ·
+        <a href="mailto:kyradelabanda@gmail.com">Email</a> ·
+        <a href="https://github.com/kyradelabanda-kyz" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Video Popup Modal -->
+  <div class="modal-backdrop" id="videoModal" onclick="closeOnBackdrop(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Project Demo</div>
+        <button class="close-btn" onclick="closeVideo()" aria-label="Close video">✕ Close</button>
+      </div>
+      <div class="video-wrap">
+        <iframe
+          id="videoFrame"
+          src=""
+          title="YouTube video demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("videoModal");
+    const frame = document.getElementById("videoFrame");
+    const modalTitle = document.getElementById("modalTitle");
+
+    function openVideo(videoId, title) {
+      modalTitle.textContent = title;
+      frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVideo() {
+      modal.classList.remove("open");
+      frame.src = ""; // stops audio immediately when closed
+      document.body.style.overflow = "";
+    }
+
+    function closeOnBackdrop(event) {
+      if (event.target === modal) {
+        closeVideo();
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeVideo();
+      }
+    });
+  </script>
+</body>
+</html>
